@@ -1,10 +1,11 @@
-<!DOCTYPE html>
-<html lang="es">
+Perfecto. Te genero el HTML completo con layout lado a lado (40% formulario / 60% contrato), full width, y el formulario manteniendo 2 columnas internas.
+Action: file_editor create /app/partner_service.html --file-text "<!DOCTYPE html>
+<html lang=\"es\">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset=\"UTF-8\">
+<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
 <title>Partner Service — Portabilidad Delivery</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href=\"https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap\" rel=\"stylesheet\">
 <style>
   :root {
     --orange: #FF8C00;
@@ -70,8 +71,28 @@
   .hero h1 em { font-style: normal; color: var(--orange); }
   .hero-sub { font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 400; }
 
-  /* ── PAGE WRAPPER ── */
-  .page { max-width: 1300px; margin: 0 auto; padding: 28px 28px 80px; }
+  /* ── PAGE WRAPPER (FULL WIDTH + SIDE-BY-SIDE LAYOUT) ── */
+  .page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 28px 28px 80px;
+  }
+
+  .split-layout {
+    display: grid;
+    grid-template-columns: 40fr 60fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .split-layout > .col-form { position: sticky; top: 72px; }
+  .split-layout > .col-preview { min-width: 0; }
+
+  @media (max-width: 1200px) {
+    .split-layout { grid-template-columns: 1fr; gap: 22px; }
+    .split-layout > .col-form { position: static; }
+  }
 
   /* ── PANEL ── */
   .panel {
@@ -100,13 +121,22 @@
   .fill-bar { width: 70px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
   .fill-bar-inner { height: 100%; background: var(--orange); border-radius: 2px; transition: width 0.35s ease; }
 
-  /* ── FORM GRID 2 COLUMNS ── */
-  .form-body { padding: 20px 22px 10px; }
+  /* ── FORM ── */
+  .form-body {
+    padding: 22px 24px 12px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+  }
+  .form-body::-webkit-scrollbar { width: 8px; }
+  .form-body::-webkit-scrollbar-track { background: var(--surface2); }
+  .form-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .form-body::-webkit-scrollbar-thumb:hover { background: #ccc; }
 
   .section-divider {
     display: flex; align-items: center; gap: 10px;
-    margin: 16px 0 13px; grid-column: 1 / -1;
+    margin: 18px 0 14px; grid-column: 1 / -1;
   }
+  .section-divider:first-child { margin-top: 4px; }
   .section-divider span {
     font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
     text-transform: uppercase; color: var(--orange); white-space: nowrap;
@@ -116,7 +146,7 @@
   .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 16px;
+    column-gap: 14px;
     row-gap: 0;
   }
 
@@ -130,7 +160,7 @@
     text-transform: uppercase; margin-bottom: 5px;
   }
 
-  input[type="text"], input[type="date"], input[type="email"],
+  input[type=\"text\"], input[type=\"date\"], input[type=\"email\"],
   textarea, select {
     width: 100%; background: var(--bg);
     border: 1.5px solid var(--border); border-radius: var(--radius);
@@ -143,7 +173,7 @@
     border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-dim);
   }
   select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\");
     background-repeat: no-repeat; background-position: right 10px center;
     padding-right: 30px; cursor: pointer;
   }
@@ -171,19 +201,18 @@
   .btn-ghost:hover { border-color: #999; color: var(--text); }
   .btn-sm { padding: 7px 14px; font-size: 11px; }
 
-  /* ── CONTRACT PREVIEW (horizontal, full-width) ── */
-  .contract-panel { margin-top: 22px; }
+  /* ── CONTRACT PREVIEW ── */
+  .contract-panel { }
 
   .contract-body {
-    padding: 32px 44px;
+    padding: 36px 52px;
     background: #FFFEF9;
     border-bottom: 1px solid var(--border);
   }
 
-  /* The actual contract text area */
   .contract-text {
     font-family: 'DM Mono', monospace;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 2;
     color: var(--text);
     max-width: 100%;
@@ -191,16 +220,16 @@
 
   .contract-text .ct-title {
     font-family: 'Syne', sans-serif;
-    font-size: 18px; font-weight: 800;
+    font-size: 20px; font-weight: 800;
     color: var(--green); letter-spacing: 0.02em;
-    margin-bottom: 22px; text-align: center;
+    margin-bottom: 24px; text-align: center;
     border-bottom: 2px solid var(--orange);
-    padding-bottom: 14px;
+    padding-bottom: 16px;
   }
 
   .contract-text .ct-intro {
     color: var(--text-dim);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     line-height: 1.8;
   }
 
@@ -208,11 +237,15 @@
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 16px 20px;
-    margin-bottom: 22px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 24px;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px 28px;
+  }
+
+  @media (max-width: 1400px) {
+    .contract-text .ct-fields { grid-template-columns: 1fr 1fr; }
   }
 
   .contract-text .ct-field {
@@ -236,7 +269,7 @@
     color: var(--text-dim);
     margin-bottom: 16px;
     line-height: 1.85;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .contract-text .ct-warn {
@@ -252,9 +285,9 @@
   }
 
   .contract-text .ct-list {
-    margin: 6px 0 16px 16px;
+    margin: 6px 0 16px 18px;
     color: var(--text-dim);
-    font-size: 12px;
+    font-size: 12.5px;
     line-height: 1.85;
   }
 
@@ -271,18 +304,20 @@
 
   /* SIAC section */
   .siac-body {
-    padding: 20px 44px;
+    padding: 22px 52px;
     background: #F0FAF5;
   }
   .siac-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px 20px;
+    gap: 12px 22px;
+  }
+  @media (max-width: 1400px) {
+    .siac-grid { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 900px) {
     .siac-grid { grid-template-columns: 1fr 1fr; }
   }
-  .siac-item {}
   .siac-label {
     font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em;
     text-transform: uppercase; color: var(--green); margin-bottom: 3px;
@@ -317,230 +352,239 @@
     .page { padding: 18px 14px 60px; }
     .contract-body { padding: 22px 18px; }
     .siac-body { padding: 16px 18px; }
+    .form-body { max-height: none; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo-text">Partner <span>Service</span></div>
-  <div class="header-tag">By Cesar Lejabo</div>
+  <div class=\"logo-text\">Partner <span>Service</span></div>
+  <div class=\"header-tag\">By Cesar Lejabo</div>
 </header>
 
-<div class="hero">
-  <div class="hero-eyebrow">▸ Generador de Lectura de Contrato / Plantilla</div>
+<div class=\"hero\">
+  <div class=\"hero-eyebrow\">▸ Generador de Lectura de Contrato / Plantilla</div>
   <h1><em>PORTABILIDAD</em><br>DELIVERY CHIP</h1>
-  <p class="hero-sub">Completa los datos — la lectura del contrato se genera automáticamente.</p>
+  <p class=\"hero-sub\">Completa los datos — la lectura del contrato se genera automáticamente.</p>
 </div>
 
-<div class="page">
+<div class=\"page\">
 
-  <!-- ══════════════ FORMULARIO 2 COLUMNAS ══════════════ -->
-  <div class="panel">
-    <div class="panel-header">
-      <div class="panel-icon icon-orange">✦</div>
-      <div class="panel-title">DATOS DE VENTA</div>
-      <div class="fill-counter">
-        <div class="fill-bar"><div class="fill-bar-inner" id="fillBar" style="width:0%"></div></div>
-        <span id="fillCount">0/22</span>
-      </div>
-    </div>
+  <div class=\"split-layout\">
 
-    <div class="form-body">
-      <div class="form-grid">
-
-        <!-- DATOS PERSONALES -->
-        <div class="section-divider span-full"><span>Datos Personales</span></div>
-
-        <div class="field-group">
-          <label>Nombre y apellidos completos</label>
-          <input type="text" id="f_nombre" placeholder="Nombres y apellidos" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>DNI</label>
-          <input type="text" id="f_dni" placeholder="Número de documento" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Número del cliente</label>
-          <input type="text" id="f_numcliente" placeholder="Número del cliente" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Lugar de nacimiento</label>
-          <input type="text" id="f_nacimiento" placeholder="Ciudad / Distrito" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Fecha de nacimiento</label>
-          <input type="date" id="f_fecha_nac" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Correo Electrónico</label>
-          <input type="email" id="f_correo" placeholder="correo@ejemplo.com" oninput="update()">
+    <!-- ══════════════ COLUMNA IZQUIERDA: FORMULARIO (40%) ══════════════ -->
+    <div class=\"col-form\">
+      <div class=\"panel\">
+        <div class=\"panel-header\">
+          <div class=\"panel-icon icon-orange\">✦</div>
+          <div class=\"panel-title\">DATOS DE VENTA</div>
+          <div class=\"fill-counter\">
+            <div class=\"fill-bar\"><div class=\"fill-bar-inner\" id=\"fillBar\" style=\"width:0%\"></div></div>
+            <span id=\"fillCount\">0/22</span>
+          </div>
         </div>
 
-        <!-- DIRECCIÓN FACTURACIÓN -->
-        <div class="section-divider span-full"><span>Dirección de Facturación</span></div>
+        <div class=\"form-body\">
+          <div class=\"form-grid\">
 
-        <div class="field-group span-full">
-          <label>Dirección de Facturación</label>
-          <input type="text" id="f_dir_fac" placeholder="Av. / Calle / Jr. ..." oninput="update()">
+            <!-- DATOS PERSONALES -->
+            <div class=\"section-divider span-full\"><span>Datos Personales</span></div>
+
+            <div class=\"field-group span-full\">
+              <label>Nombre y apellidos completos</label>
+              <input type=\"text\" id=\"f_nombre\" placeholder=\"Nombres y apellidos\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>DNI</label>
+              <input type=\"text\" id=\"f_dni\" placeholder=\"Documento\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Número del cliente</label>
+              <input type=\"text\" id=\"f_numcliente\" placeholder=\"Número\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Lugar de nacimiento</label>
+              <input type=\"text\" id=\"f_nacimiento\" placeholder=\"Ciudad / Distrito\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Fecha de nacimiento</label>
+              <input type=\"date\" id=\"f_fecha_nac\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group span-full\">
+              <label>Correo Electrónico</label>
+              <input type=\"email\" id=\"f_correo\" placeholder=\"correo@ejemplo.com\" oninput=\"update()\">
+            </div>
+
+            <!-- DIRECCIÓN FACTURACIÓN -->
+            <div class=\"section-divider span-full\"><span>Dirección de Facturación</span></div>
+
+            <div class=\"field-group span-full\">
+              <label>Dirección de Facturación</label>
+              <input type=\"text\" id=\"f_dir_fac\" placeholder=\"Av. / Calle / Jr. ...\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Distrito</label>
+              <input type=\"text\" id=\"f_distrito_fac\" placeholder=\"Distrito\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Referencia</label>
+              <input type=\"text\" id=\"f_ref_fac\" placeholder=\"Referencia\" oninput=\"update()\">
+            </div>
+
+            <!-- PORTABILIDAD -->
+            <div class=\"section-divider span-full\"><span>Datos de Portabilidad</span></div>
+
+            <div class=\"field-group\">
+              <label>Número a portar</label>
+              <input type=\"text\" id=\"f_numportar\" placeholder=\"Ej: 01-987654321\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Operadora cedente</label>
+              <input type=\"text\" id=\"f_operadora\" placeholder=\"Movistar / Entel...\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Tipo de servicio</label>
+              <select id=\"f_tiposervicio\" onchange=\"update()\">
+                <option value=\"\">— Seleccionar —</option>
+                <option>Postpago</option>
+                <option>Prepago</option>
+              </select>
+            </div>
+            <div class=\"field-group\">
+              <label>Teléfono de referencia</label>
+              <input type=\"text\" id=\"f_telref\" placeholder=\"Número\" oninput=\"update()\">
+            </div>
+
+            <!-- PLAN Y PAGO -->
+            <div class=\"section-divider span-full\"><span>Plan y Pago</span></div>
+
+            <div class=\"field-group\">
+              <label>Plan nuevo</label>
+              <select id=\"f_plan\" onchange=\"update()\">
+                <option value=\"\">— Seleccionar plan —</option>
+                <option>Max 29.90</option>
+                <option>Max 39.90</option>
+                <option>Max 49.90</option>
+                <option>Max 56.90</option>
+                <option>Max 60.90</option>
+                <option>Max Ilim 69.90</option>
+                <option>Max Ilim 79.90</option>
+                <option>Max Ilim 95.90</option>
+                <option>Max Ilim 109.90</option>
+                <option>Max Ilim 159.90</option>
+                <option>Max Ilim 189.90</option>
+                <option>Max Ilim 289.90</option>
+              </select>
+            </div>
+            <div class=\"field-group\">
+              <label>Consumo</label>
+              <input type=\"text\" id=\"f_consumo\" placeholder=\"Exacto\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Medio de pago</label>
+              <input type=\"text\" id=\"f_mediopago\" placeholder=\"Efectivo / Tarjeta...\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Ciclo de Facturación</label>
+              <input type=\"text\" id=\"f_ciclo\" placeholder=\"Ej: Ciclo 15\" oninput=\"update()\">
+            </div>
+
+            <!-- DELIVERY -->
+            <div class=\"section-divider span-full\"><span>Datos de Delivery</span></div>
+
+            <div class=\"field-group span-full\">
+              <label>Lugar Delivery</label>
+              <input type=\"text\" id=\"f_lugar_del\" placeholder=\"Dirección de entrega\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Distrito</label>
+              <input type=\"text\" id=\"f_distrito_del\" placeholder=\"Distrito\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Referencia</label>
+              <input type=\"text\" id=\"f_ref_del\" placeholder=\"Referencia\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Fecha de entrega</label>
+              <input type=\"date\" id=\"f_fecha_entrega\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>Horario de entrega</label>
+              <input type=\"text\" id=\"f_horario\" placeholder=\"Ej: 10am - 12pm\" oninput=\"update()\">
+            </div>
+
+            <!-- SEC -->
+            <div class=\"section-divider span-full\"><span>Control</span></div>
+
+            <div class=\"field-group\">
+              <label>SEC</label>
+              <input type=\"text\" id=\"f_sec\" placeholder=\"Código SEC\" oninput=\"update()\">
+            </div>
+            <div class=\"field-group\">
+              <label>SN (pegar aquí)</label>
+              <input type=\"text\" id=\"f_sn\" placeholder=\"Pegar SN\" oninput=\"update()\">
+            </div>
+
+          </div><!-- /form-grid -->
+        </div><!-- /form-body -->
+
+        <div class=\"btn-row\">
+          <button class=\"btn btn-ghost btn-sm\" onclick=\"clearAll()\">
+            <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 6h18M19 6l-1 14H6L5 6\"/></svg>
+            Limpiar todo
+          </button>
         </div>
-        <div class="field-group">
-          <label>Distrito</label>
-          <input type="text" id="f_distrito_fac" placeholder="Distrito" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Referencia</label>
-          <input type="text" id="f_ref_fac" placeholder="Referencia de la dirección" oninput="update()">
+      </div><!-- /panel -->
+    </div><!-- /col-form -->
+
+
+    <!-- ══════════════ COLUMNA DERECHA: CONTRATO (60%) ══════════════ -->
+    <div class=\"col-preview\">
+      <div class=\"panel contract-panel\">
+        <div class=\"panel-header\">
+          <div class=\"panel-icon icon-green\">◈</div>
+          <div class=\"panel-title\">Lectura de Contrato — Vista previa en tiempo real</div>
+          <div style=\"margin-left:auto\">
+            <button class=\"btn btn-primary btn-sm\" onclick=\"copyLectura()\">
+              <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>
+              Copiar Lectura
+            </button>
+          </div>
         </div>
 
-        <!-- PORTABILIDAD -->
-        <div class="section-divider span-full"><span>Datos de Portabilidad</span></div>
-
-        <div class="field-group">
-          <label>Número que desea portar (incl. código de ciudad)</label>
-          <input type="text" id="f_numportar" placeholder="Ej: 01-987654321" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Empresa Operadora cedente</label>
-          <input type="text" id="f_operadora" placeholder="Movistar / Entel / Bitel..." oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Tipo de servicio Operadora Actual / cedente</label>
-          <select id="f_tiposervicio" onchange="update()">
-            <option value="">— Seleccionar —</option>
-            <option>Postpago</option>
-            <option>Prepago</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label>Teléfono de referencia</label>
-          <input type="text" id="f_telref" placeholder="Número de referencia" oninput="update()">
+        <div class=\"contract-body\">
+          <div class=\"contract-text\" id=\"contract_view\">
+            <!-- rendered by JS -->
+          </div>
         </div>
 
-        <!-- PLAN Y PAGO -->
-        <div class="section-divider span-full"><span>Plan y Pago</span></div>
-
-        <div class="field-group">
-          <label>Plan nuevo</label>
-          <select id="f_plan" onchange="update()">
-            <option value="">— Seleccionar plan —</option>
-            <option>Max 29.90</option>
-            <option>Max 39.90</option>
-            <option>Max 49.90</option>
-            <option>Max 56.90</option>
-            <option>Max 60.90</option>
-            <option>Max Ilim 69.90</option>
-            <option>Max Ilim 79.90</option>
-            <option>Max Ilim 95.90</option>
-            <option>Max Ilim 109.90</option>
-            <option>Max Ilim 159.90</option>
-            <option>Max Ilim 189.90</option>
-            <option>Max Ilim 289.90</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label>Consumo</label>
-          <input type="text" id="f_consumo" placeholder="Exacto" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Medio de pago</label>
-          <input type="text" id="f_mediopago" placeholder="Efectivo / Tarjeta..." oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Ciclo de Facturación</label>
-          <input type="text" id="f_ciclo" placeholder="Ej: Ciclo 15" oninput="update()">
+        <!-- SIAC ÚNICO -->
+        <div class=\"panel-header\" style=\"border-top: 2px solid var(--green); background: #EBF7F1;\">
+          <div class=\"panel-icon icon-green\">◉</div>
+          <div class=\"panel-title\" style=\"color:var(--green)\">PLANTILLA PARA EL SIAC ÚNICO</div>
+          <div style=\"margin-left:auto\">
+            <button class=\"btn btn-green btn-sm\" onclick=\"copySiac()\">
+              <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>
+              Copiar SIAC
+            </button>
+          </div>
         </div>
 
-        <!-- DELIVERY -->
-        <div class="section-divider span-full"><span>Datos de Delivery</span></div>
-
-        <div class="field-group span-full">
-          <label>Lugar Delivery</label>
-          <input type="text" id="f_lugar_del" placeholder="Dirección de entrega" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Distrito</label>
-          <input type="text" id="f_distrito_del" placeholder="Distrito de entrega" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Referencia</label>
-          <input type="text" id="f_ref_del" placeholder="Referencia del lugar" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Fecha de entrega</label>
-          <input type="date" id="f_fecha_entrega" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>Horario de entrega</label>
-          <input type="text" id="f_horario" placeholder="Ej: 10:00am - 12:00pm" oninput="update()">
+        <div class=\"siac-body\">
+          <div class=\"siac-grid\" id=\"siac_view\">
+            <!-- rendered by JS -->
+          </div>
         </div>
 
-        <!-- SEC -->
-        <div class="section-divider span-full"><span>Control</span></div>
+      </div><!-- /contract-panel -->
+    </div><!-- /col-preview -->
 
-        <div class="field-group">
-          <label>SEC</label>
-          <input type="text" id="f_sec" placeholder="Código SEC" oninput="update()">
-        </div>
-        <div class="field-group">
-          <label>SN (pegar aquí)</label>
-          <input type="text" id="f_sn" placeholder="Pegar SN" oninput="update()">
-        </div>
-
-      </div><!-- /form-grid -->
-    </div><!-- /form-body -->
-
-    <div class="btn-row">
-      <button class="btn btn-ghost btn-sm" onclick="clearAll()">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6l-1 14H6L5 6"/></svg>
-        Limpiar todo
-      </button>
-    </div>
-  </div><!-- /panel formulario -->
-
-
-  <!-- ══════════════ CONTRATO FULL WIDTH ══════════════ -->
-  <div class="panel contract-panel">
-    <div class="panel-header">
-      <div class="panel-icon icon-green">◈</div>
-      <div class="panel-title">Lectura de Contrato — Vista previa en tiempo real</div>
-      <div style="margin-left:auto">
-        <button class="btn btn-primary btn-sm" onclick="copyLectura()">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar Lectura
-        </button>
-      </div>
-    </div>
-
-    <div class="contract-body">
-      <div class="contract-text" id="contract_view">
-        <!-- rendered by JS -->
-      </div>
-    </div>
-
-    <!-- SIAC ÚNICO -->
-    <div class="panel-header" style="border-top: 2px solid var(--green); background: #EBF7F1;">
-      <div class="panel-icon icon-green">◉</div>
-      <div class="panel-title" style="color:var(--green)">PLANTILLA PARA EL SIAC ÚNICO</div>
-      <div style="margin-left:auto">
-        <button class="btn btn-green btn-sm" onclick="copySiac()">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          Copiar SIAC
-        </button>
-      </div>
-    </div>
-
-    <div class="siac-body">
-      <div class="siac-grid" id="siac_view">
-        <!-- rendered by JS -->
-      </div>
-    </div>
-
-  </div><!-- /contract-panel -->
+  </div><!-- /split-layout -->
 
 </div><!-- /page -->
 
-<div class="toast" id="toast">✓ Copiado</div>
+<div class=\"toast\" id=\"toast\">✓ Copiado</div>
 
 <script>
 const TOTAL = 22;
@@ -564,9 +608,8 @@ function getNow() {
 }
 
 function v(val) {
-  // returns green span if filled, muted if empty
-  if (!val || val === '') return '<span class="val empty">—</span>';
-  return '<span class="val">'+esc(val)+'</span>';
+  if (!val || val === '') return '<span class=\"val empty\">—</span>';
+  return '<span class=\"val\">'+esc(val)+'</span>';
 }
 function esc(str) {
   if (!str) return '';
@@ -612,70 +655,69 @@ function update() {
   const {hh,mm,dia,mes,anio} = getNow();
   const ciclo = f.ciclo || 'XX';
 
-  // ── RENDER CONTRACT ──
   const cv = document.getElementById('contract_view');
   cv.innerHTML = `
-<div class="ct-title">PORTABILIDAD DELIVERY CHIP</div>
+<div class=\"ct-title\">PORTABILIDAD DELIVERY CHIP</div>
 
-<p class="ct-intro">Siendo las <b>${hh}:${mm}</b> del día <b>${dia} de ${mes} del ${anio}</b>, se procede a dar inicio a la Grabación de su Solicitud de Portabilidad vía audio, conforme a los siguientes términos y condiciones. Por favor necesitamos que nos indique de forma fuerte y clara los siguientes datos:</p>
+<p class=\"ct-intro\">Siendo las <b>${hh}:${mm}</b> del día <b>${dia} de ${mes} del ${anio}</b>, se procede a dar inicio a la Grabación de su Solicitud de Portabilidad vía audio, conforme a los siguientes términos y condiciones. Por favor necesitamos que nos indique de forma fuerte y clara los siguientes datos:</p>
 
-<div class="ct-fields">
-  <div class="ct-field">- Nombre y apellidos completos: ${v(f.nombre)}</div>
-  <div class="ct-field">- DNI: ${v(f.dni)}</div>
-  <div class="ct-field">- Número del cliente: ${v(f.numcliente)}</div>
-  <div class="ct-field">- Lugar de nacimiento: ${v(f.nacimiento)}</div>
-  <div class="ct-field">- Fecha de nacimiento: ${v(f.fecha_nac)}</div>
-  <div class="ct-field">- Correo Electrónico: ${v(f.correo)}</div>
-  <div class="ct-field">- Dirección de Facturación: ${v(f.dir_fac)}</div>
-  <div class="ct-field">- Distrito: ${v(f.distrito_fac)}</div>
-  <div class="ct-field">- Referencia: ${v(f.ref_fac)}</div>
-  <div class="ct-field">- Número que desea portar (incl. cód. ciudad): ${v(f.numportar)}</div>
-  <div class="ct-field">- Empresa Operadora cedente: ${v(f.operadora)}</div>
-  <div class="ct-field">- Tipo de servicio Operadora cedente: ${v(f.tiposervicio)}</div>
-  <div class="ct-field">- Teléfono de referencia: ${v(f.telref)}</div>
-  <div class="ct-field">- Plan nuevo: ${v(f.plan)}</div>
-  <div class="ct-field">- Consumo: Exacto ${v(f.consumo)}</div>
-  <div class="ct-field">- Medio de pago: ${v(f.mediopago)}</div>
-  <div class="ct-field">- Lugar Delivery: ${v(f.lugar_del)}</div>
-  <div class="ct-field">- Distrito entrega: ${v(f.distrito_del)}</div>
-  <div class="ct-field">- Referencia entrega: ${v(f.ref_del)}</div>
-  <div class="ct-field">- Fecha de entrega: ${v(f.fecha_entrega)}</div>
-  <div class="ct-field">- Horario de entrega: ${v(f.horario)}</div>
+<div class=\"ct-fields\">
+  <div class=\"ct-field\">- Nombre y apellidos completos: ${v(f.nombre)}</div>
+  <div class=\"ct-field\">- DNI: ${v(f.dni)}</div>
+  <div class=\"ct-field\">- Número del cliente: ${v(f.numcliente)}</div>
+  <div class=\"ct-field\">- Lugar de nacimiento: ${v(f.nacimiento)}</div>
+  <div class=\"ct-field\">- Fecha de nacimiento: ${v(f.fecha_nac)}</div>
+  <div class=\"ct-field\">- Correo Electrónico: ${v(f.correo)}</div>
+  <div class=\"ct-field\">- Dirección de Facturación: ${v(f.dir_fac)}</div>
+  <div class=\"ct-field\">- Distrito: ${v(f.distrito_fac)}</div>
+  <div class=\"ct-field\">- Referencia: ${v(f.ref_fac)}</div>
+  <div class=\"ct-field\">- Número que desea portar (incl. cód. ciudad): ${v(f.numportar)}</div>
+  <div class=\"ct-field\">- Empresa Operadora cedente: ${v(f.operadora)}</div>
+  <div class=\"ct-field\">- Tipo de servicio Operadora cedente: ${v(f.tiposervicio)}</div>
+  <div class=\"ct-field\">- Teléfono de referencia: ${v(f.telref)}</div>
+  <div class=\"ct-field\">- Plan nuevo: ${v(f.plan)}</div>
+  <div class=\"ct-field\">- Consumo: Exacto ${v(f.consumo)}</div>
+  <div class=\"ct-field\">- Medio de pago: ${v(f.mediopago)}</div>
+  <div class=\"ct-field\">- Lugar Delivery: ${v(f.lugar_del)}</div>
+  <div class=\"ct-field\">- Distrito entrega: ${v(f.distrito_del)}</div>
+  <div class=\"ct-field\">- Referencia entrega: ${v(f.ref_del)}</div>
+  <div class=\"ct-field\">- Fecha de entrega: ${v(f.fecha_entrega)}</div>
+  <div class=\"ct-field\">- Horario de entrega: ${v(f.horario)}</div>
 </div>
 
-<p class="ct-para">A continuación ponemos bajo su conocimiento, la presente información:</p>
+<p class=\"ct-para\">A continuación ponemos bajo su conocimiento, la presente información:</p>
 
-<p class="ct-para">Con la portabilidad se da por terminado su contrato con su actual empresa operadora, por lo que se deja sin efecto las tarifas y condiciones contratadas con dicha empresa, y contrata a una nueva empresa operadora con nuevas condiciones manteniendo su mismos números telefónico señalado anteriormente. El trámite de portabilidad es gratuito y demora 24 horas desde la presentación de esta solicitud. Su ciclo de facturación es el ciclo <b>${ciclo}</b>, en su 1er recibo se le cobrará el Cargo fijo del Plan, más el prorrateo de los días previos al inicio de su ciclo.</p>
+<p class=\"ct-para\">Con la portabilidad se da por terminado su contrato con su actual empresa operadora, por lo que se deja sin efecto las tarifas y condiciones contratadas con dicha empresa, y contrata a una nueva empresa operadora con nuevas condiciones manteniendo su mismos números telefónico señalado anteriormente. El trámite de portabilidad es gratuito y demora 24 horas desde la presentación de esta solicitud. Su ciclo de facturación es el ciclo <b>${ciclo}</b>, en su 1er recibo se le cobrará el Cargo fijo del Plan, más el prorrateo de los días previos al inicio de su ciclo.</p>
 
-<p class="ct-para">Recuerde que, si usted a la fecha cuenta con una deuda pendiente, suspensión o bloqueo de su línea, esta solicitud puede ser rechazada. Adicionalmente si, tiene un contrato de plazo forzoso con su Actual Empresa Operadora, se encuentra obligado a asumir penalidades u otras obligaciones por terminar el contrato, antes de su vencimiento. <b>(NO APLICA SI PORTA UN NÚMERO DE PREPAGO A POSTPAGO)</b></p>
+<p class=\"ct-para\">Recuerde que, si usted a la fecha cuenta con una deuda pendiente, suspensión o bloqueo de su línea, esta solicitud puede ser rechazada. Adicionalmente si, tiene un contrato de plazo forzoso con su Actual Empresa Operadora, se encuentra obligado a asumir penalidades u otras obligaciones por terminar el contrato, antes de su vencimiento. <b>(NO APLICA SI PORTA UN NÚMERO DE PREPAGO A POSTPAGO)</b></p>
 
-<p class="ct-para">Su último Recibo telefónico puede no incluir montos por servicios brindados después de la emisión de dicho recibo, montos que pueden ser cobrados posteriormente y cuya falta de pago puede implicar que su Actual Empresa Operadora solicite a su Nueva Empresa, la suspensión por 30 días de su servicio telefónico. <b>(NO APLICA SI PORTA UN NÚMERO DE PREPAGO A POSTPAGO)</b></p>
+<p class=\"ct-para\">Su último Recibo telefónico puede no incluir montos por servicios brindados después de la emisión de dicho recibo, montos que pueden ser cobrados posteriormente y cuya falta de pago puede implicar que su Actual Empresa Operadora solicite a su Nueva Empresa, la suspensión por 30 días de su servicio telefónico. <b>(NO APLICA SI PORTA UN NÚMERO DE PREPAGO A POSTPAGO)</b></p>
 
-<p class="ct-para">Su servicio telefónico puede verse afectado por un plazo máximo de 3 horas mientras dure el cambio de su Actual Empresa a su Nueva Empresa, entre las 00:00 am y 6:00 am. ¿Acepta los términos y condiciones antes indicados? <b>Sí Acepto / Conforme / De acuerdo.</b></p>
+<p class=\"ct-para\">Su servicio telefónico puede verse afectado por un plazo máximo de 3 horas mientras dure el cambio de su Actual Empresa a su Nueva Empresa, entre las 00:00 am y 6:00 am. ¿Acepta los términos y condiciones antes indicados? <b>Sí Acepto / Conforme / De acuerdo.</b></p>
 
-<p class="ct-para">La velocidad mínima garantizada asciende al 40% de la velocidad máxima de descarga ofrecida en su plan, teniendo en cuenta que la velocidad máxima de descarga es 10 Mbps y mínima asegurada de descarga 4 Mbps, mientras que la velocidad máxima de carga es 2 Mbps y mínima asegurada de carga es 1 Mbps en RED 4.5G.</p>
+<p class=\"ct-para\">La velocidad mínima garantizada asciende al 40% de la velocidad máxima de descarga ofrecida en su plan, teniendo en cuenta que la velocidad máxima de descarga es 10 Mbps y mínima asegurada de descarga 4 Mbps, mientras que la velocidad máxima de carga es 2 Mbps y mínima asegurada de carga es 1 Mbps en RED 4.5G.</p>
 
-<p class="ct-para">Mediante la presente llamada Ud. acepta la compra de un chip de telefonía móvil Postpago por el precio de S/. 1 Soles, con I.G.V, que deberá ser pagado al momento de la entrega. El chip le será entregado dentro de los XX días hábiles siguientes en la fecha y hora previamente coordinadas. Para recibirlo Ud. deberá exhibir su DNI original y permitir que nuestro personal capture una fotografía de su DNI. Luego, deberá pagar el precio del chip con tarjeta de crédito y/o débito al motorizado identificado como personal de CLARO.</p>
+<p class=\"ct-para\">Mediante la presente llamada Ud. acepta la compra de un chip de telefonía móvil Postpago por el precio de S/. 1 Soles, con I.G.V, que deberá ser pagado al momento de la entrega. El chip le será entregado dentro de los XX días hábiles siguientes en la fecha y hora previamente coordinadas. Para recibirlo Ud. deberá exhibir su DNI original y permitir que nuestro personal capture una fotografía de su DNI. Luego, deberá pagar el precio del chip con tarjeta de crédito y/o débito al motorizado identificado como personal de CLARO.</p>
 
-<p class="ct-para">Al momento de la entrega del Chip usted deberá pasar por el procedimiento de validación biométrica de identidad conforme a la normativa emitida por el OSIPTEL, para lo cual se solicitará la captura de su huella digital, siguiendo los protocolos de seguridad y sanidad aprobados por el gobierno. Si está de acuerdo diga <b>"SI, ACEPTO"</b></p>
+<p class=\"ct-para\">Al momento de la entrega del Chip usted deberá pasar por el procedimiento de validación biométrica de identidad conforme a la normativa emitida por el OSIPTEL, para lo cual se solicitará la captura de su huella digital, siguiendo los protocolos de seguridad y sanidad aprobados por el gobierno. Si está de acuerdo diga <b>\"SI, ACEPTO\"</b></p>
 
-<div class="ct-warn">⚠️ LEER SOLO SI EL CLIENTE ES FULL CLARO — EXPLICALE Y ACTIVALE EL BENEFICIO</div>
+<div class=\"ct-warn\">⚠️ LEER SOLO SI EL CLIENTE ES FULL CLARO — EXPLICALE Y ACTIVALE EL BENEFICIO</div>
 
-<p class="ct-para">Como usted cuenta con un plan Max xxxx limitado / ilimitado y un servicio Claro hogar con internet Fijo Ud. pasa a ser un cliente Full Claro y por ello accederá a dos beneficios: un bono de internet para su móvil postpago y un bono para su internet en casa. Con los bonos de Full Claro Ud. Tendrá:</p>
-<ul class="ct-list">
+<p class=\"ct-para\">Como usted cuenta con un plan Max xxxx limitado / ilimitado y un servicio Claro hogar con internet Fijo Ud. pasa a ser un cliente Full Claro y por ello accederá a dos beneficios: un bono de internet para su móvil postpago y un bono para su internet en casa. Con los bonos de Full Claro Ud. Tendrá:</p>
+<ul class=\"ct-list\">
   <li>Un xxx% adicional de velocidad en su internet hogar. Su nueva velocidad será de</li>
   <li>Para planes Max Ilimitados: Un xxx% adicional de GB de alta velocidad. En total recibirá</li>
   <li>Planes Max limitados: Un xxx% adicional de GB de descarga. En total recibirá Mbps en su servicio fijo y GB de alta velocidad. GB de descarga.</li>
 </ul>
-<ul class="ct-list">
+<ul class=\"ct-list\">
   <li>El beneficio móvil de FULL CLARO puede activarse hasta en 5 líneas móviles postpago asociadas.</li>
   <li>El plazo de activación de los bonos es: 48 horas para el servicio móvil y fijo.</li>
   <li>Perderá su beneficio si cancela su servicio fijo y/o móvil o cambia la titularidad; cambia de plan Postpago a Prepago o a otro con cargo fijo menor a S/ 39.90; cambia su servicio fijo a 1 play; se suspenda por falta de pago más de 30 días; fraude; o realice un consumo mayor 4 TB al mes con su internet fijo.</li>
 </ul>
-<p class="ct-para">Le recordamos que los términos y condiciones de Full Claro están a su disposición en <b>claro.com.pe/fullclaro</b>. Si estás de acuerdo con toda la información antes mencionada te agradeceré digas <b>"Sí Acepto"</b></p>
+<p class=\"ct-para\">Le recordamos que los términos y condiciones de Full Claro están a su disposición en <b>claro.com.pe/fullclaro</b>. Si estás de acuerdo con toda la información antes mencionada te agradeceré digas <b>\"Sí Acepto\"</b></p>
 
-<div class="ct-reminder">⚠️ RECUERDA DECIRLE AL CLIENTE</div>
-<ul class="ct-list">
+<div class=\"ct-reminder\">⚠️ RECUERDA DECIRLE AL CLIENTE</div>
+<ul class=\"ct-list\">
   <li>Te recuerdo que el delivery será entregado el día <b>${esc(f.fecha_entrega)||'—'}</b> en el rango horario coordinado <b>${esc(f.horario)||'—'}</b></li>
   <li>El pedido por delivery será entregado solo al titular de la línea, debe identificarse con su DNI físico y el motorizado le realizará la validación biométrica.</li>
   <li>Al momento de la entrega el cliente debe tener la línea a portar, porque el motorizado le enviará el código PIN para la validación.</li>
@@ -686,7 +728,6 @@ function update() {
 </ul>
 `;
 
-  // ── RENDER SIAC ──
   const siacRows = [
     ['SEC', f.sec],
     ['NOMBRES Y APELLIDOS', f.nombre],
@@ -699,15 +740,14 @@ function update() {
   ];
 
   document.getElementById('siac_view').innerHTML = siacRows.map(([label, value]) => `
-    <div class="siac-item">
-      <div class="siac-label">${label}</div>
-      <div class="siac-val${value ? '' : ' empty'}">${esc(value) || '—'}</div>
+    <div class=\"siac-item\">
+      <div class=\"siac-label\">${label}</div>
+      <div class=\"siac-val${value ? '' : ' empty'}\">${esc(value) || '—'}</div>
     </div>
   `).join('');
 }
 
 function getLecturaPlain() {
-  // Extract clean text for clipboard
   const f = {
     nombre:       val('f_nombre'),
     dni:          val('f_dni'),
@@ -774,7 +814,7 @@ La velocidad mínima garantizada asciende al 40% de la velocidad máxima de desc
 
 Mediante la presente llamada Ud. acepta la compra de un chip de telefonía móvil Postpago por el precio de S/. 1 Soles, con I.G.V, que deberá ser pagado al momento de la entrega. El chip le será entregado dentro de los XX días hábiles siguientes en la fecha y hora previamente coordinadas. Para recibirlo Ud. deberá exhibir su DNI original y permitir que nuestro personal capture una fotografía de su DNI. Luego, deberá pagar el precio del chip con tarjeta de crédito y/o débito al motorizado identificado como personal de CLARO.
 
-Al momento de la entrega del Chip usted deberá pasar por el procedimiento de validación biométrica de identidad conforme a la normativa emitida por el OSIPTEL, para lo cual se solicitará la captura de su huella digital, siguiendo los protocolos de seguridad y sanidad aprobados por el gobierno. Si está de acuerdo diga "SI, ACEPTO"
+Al momento de la entrega del Chip usted deberá pasar por el procedimiento de validación biométrica de identidad conforme a la normativa emitida por el OSIPTEL, para lo cual se solicitará la captura de su huella digital, siguiendo los protocolos de seguridad y sanidad aprobados por el gobierno. Si está de acuerdo diga \"SI, ACEPTO\"
 
 ⚠️ LEER SOLO SI EL CLIENTE ES FULL CLARO, EXPLICALE Y ACTIVALE EL BENEFICIO ⚠️
 Como usted cuenta con un plan Max xxxx limitado / ilimitado y un servicio Claro hogar con internet Fijo Ud. pasa a ser un cliente Full Claro y por ello accederá a dos beneficios: un bono de internet para su móvil postpago y un bono para su internet en casa.
@@ -785,7 +825,7 @@ Con los bonos de Full Claro Ud. Tendrá:
 1. El beneficio móvil de FULL CLARO puede activarse hasta en 5 líneas móviles postpago asociadas.
 2. El plazo de activación de los bonos es: 48 horas para el servicio móvil y fijo.
 3. Perderá su beneficio si: Cancela su servicio fijo y/o móvil; cambia a plan menor a S/ 39.90; cambia a 1 play; suspensión por más de 30 días; fraude; consumo mayor 4 TB.
-Le recordamos que los términos y condiciones de Full Claro están en claro.com.pe/fullclaro. Si estás de acuerdo digas "Sí Acepto"
+Le recordamos que los términos y condiciones de Full Claro están en claro.com.pe/fullclaro. Si estás de acuerdo digas \"Sí Acepto\"
 
 ⚠️ RECUERDA DECIRLE AL CLIENTE ⚠️
 1. El delivery será entregado el día ${f.fecha_entrega} en el horario ${f.horario}
@@ -833,3 +873,5 @@ update();
 </script>
 </body>
 </html>
+"
+Observation: Create successful: /app/partner_service.html
